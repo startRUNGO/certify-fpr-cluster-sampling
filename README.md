@@ -26,11 +26,27 @@ The NLM Malaria Screener Sudan data set (negative patients only, subsites GS and
 
 No image, per-cell score, per-image table, image index (`index.csv`), logit file or ledger is included. The scoring needs the per-cell scores of the Sudan images, which are not redistributed, so it cannot be re-run from the repository alone.
 
+## Korn and Graubard and field-level PPI baselines (manuscript version AIIM r7h)
+Comparison baselines for the certification rules: the Korn and Graubard design-effect Clopper-Pearson bound with and without the degrees-of-freedom factor (`KGdf_`, `KG0_`), the published prediction-powered inference interval (`PPI_`) and its PPI++ variant (`PPIpp_`) with fields as units, and a finite-population difference estimator (`DIFFt_`). Each is evaluated at epsilon 0.10 and 0.05 next to the reference rules (`S3`, `B1u`, `GEE`). The scripts use the development sites and the synthetic designs only. No confirmation site is read, and no existing rule, constant, grid, stream or baseline is changed. The runs are anchored to the published rows: the development run replays the stored REV-1 rows and checks `GEE_c1s` against the stored W3 rows, the simulation run checks the SIMW3 framework and the stored SIMW3 and 50-realisation (sim50) rows (`anchors` in the two summary files).
+
+| Path | Content |
+|---|---|
+| `code/results_src/kgppi/kgppi_bounds.py`, `kgppi_common.py` | The bound functions and the replay helper with its anchor-file layout checks. |
+| `code/results_src/kgppi/kgppi_dev_eval.py` | The development-site run (4 sites, 5 seeds, 200 draws). |
+| `code/results_src/kgppi/kgppi_sim_eval.py` | The simulation run (SIMW3 framework, E10 and E12 cells). |
+| `code/results_src/kgppi/test_kgppi_bounds.py` | Unit tests with hand-computed three-field examples. |
+| `code/results_src/kgppi/SPEC_kgppi_v1.md`, `README_kgppi_v5.md` | The specification and the usage notes of the scripts. |
+| `results/results_src/kgppi/kgppi_dev_summary.json`, `kgppi_sim_summary.json` | The two run summaries (per site or cell, rule and epsilon: coverage, cannot-certify rate, sensitivity, bound exceptions, anchors, input and script sha256). |
+| `results/results_src/kgppi/kgppi_numbers_r7h.json` | The numbers of the manuscript for the development sites (key `dev`) and the simulation (key `sim`), with their sources. |
+| `results/results_src/kgppi/kgppi_numbers50_r7h.json` | The simulation numbers over 50 realisations per cell, from the sim50 runs. |
+
+No data, score file, per-draw row file (`kgppi_dev_rows.json`, `kgppi_sim_rows.json`) or run directory is included. The development run needs the per-cell scores of the development sites, which are not redistributed, so it cannot be re-run from the repository alone. The simulation run needs the stored E10, E12, SIMW3 and sim50 result files, which are pinned by sha256 in the summaries. The scripts and the summary files carry the original sha256 of redacted files (`REDACTIONS.tsv`). `README_kgppi_v5.md` and `SPEC_kgppi_v1.md` are the working notes written before the runs and are kept unchanged apart from path placeholders, so the status line of `README_kgppi_v5.md` predates the runs.
+
 ## Reproducing tables and figures
 1. Every number in manuscript versions up to 6.31 and their Supporting Information is filled from a key of `results_master.json` (version 6.32: `results_master_r3.json.gz`) by `code/build/fill_numbers_v3.py`, which substitutes `[[key :: format]]` placeholders. The manuscript sources themselves are released on acceptance.
 2. The simulation study (Section 4) is reproduced by `code/results_src/e10/e10_synth.py`, `code/results_src/e12/e12_stress.py`, `code/results_src/simw3/simw3_baselines.py` and `code/results_src/simw3/sim50_extend.py` (50 synthetic sites per cell). These scripts use synthetic data only and need no external data set.
 3. The development-site and confirmation analyses read per-cell classifier scores of public image data sets. Those score files are **not** included (see Data and licences). The scripts document the expected inputs and pin them by sha256.
-4. Scripts pin the files they read by sha256. In this repository, local paths and host names were replaced by placeholders (`<P5_ROOT>`, `<VM_HOME>`, `<DATA>`, `<LOCAL_PATH>`, `<LOCAL_TMP>`, `<VM_HOST>`, `<USER>`). The 51 affected files, the master result file included, are listed in `REDACTIONS.tsv` with their original and public sha256. A pin in one script can therefore refer to the original, unredacted copy of another file.
+4. Scripts pin the files they read by sha256. In this repository, local paths and host names were replaced by placeholders (`<P5_ROOT>`, `<VM_HOME>`, `<DATA>`, `<LOCAL_PATH>`, `<LOCAL_TMP>`, `<VM_HOST>`, `<USER>`). The 57 affected files, the master result file included, are listed in `REDACTIONS.tsv` with their original and public sha256. A pin in one script can therefore refer to the original, unredacted copy of another file.
 
 ## Figures
 Each script reads the master through `public_inputs.load_master`, which accepts `results/results_master.json.gz` (the public, redacted copy) and checks its sha256. Run from `code/figures/` with Python 3, NumPy, SciPy and Matplotlib, for example `python3 make_fig_simheat_v66.py --master ../../results/results_master.json.gz --eps 0.1 --out <new directory>`. Each script writes the PDF, a PNG and a `_numbers.json` file that lists every number shown with its master key.
