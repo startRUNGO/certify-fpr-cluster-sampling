@@ -13,11 +13,24 @@ Code, sealed preregistration documents and result files for the manuscript *"Cer
 | `code/figures/` | Scripts for the nine main-text figures, the style module `p5a_style_ieee.py` and the input loader `public_inputs.py` (see Figures). |
 | `preregistration/` | Sealed specification documents of every evaluation, each fixed before the numbers it governs, with their `.sha256` files where they exist. Most are written in Chinese. The status headers of the two 2026-11-28 addenda predate review. Both were sealed and run on 2026-11-28, and their run records are appended. |
 
+## Sudan confirmation (manuscript version AIIM r7f)
+The NLM Malaria Screener Sudan data set (negative patients only, subsites GS and SOR) was added as a one-time, FPR-only confirmation site for DE-Grid and the design-effect branch of Split-Select. The frozen Split-Select was run for reporting only, with its outcome predicted before any score was read.
+
+| Path | Content |
+|---|---|
+| `preregistration/sudan/P5a_Sudan_confirmation_prereg_SEALED_v4.md` | The sealed preregistration (criteria: coverage of at least 0.88 and a cannot-certify rate of at most 0.10 at both subsites at epsilon 0.10). |
+| `preregistration/sudan/P5a_Sudan_erratum_E1.md`, `P5a_Sudan_erratum_E2.md` | The two errata, both written before any score was read. |
+| `preregistration/sudan/P5a_Sudan_scoring_script_SPEC_v2.md` | The specification of the scoring script. |
+| `code/results_src/sudan/` | Scripts and tests of the confirmation (index, construction, inference, scoring and the VM wrapper); no data and no outputs. The scoring script `sudan_confirm_eval.py` and the module `sudan_common.py` are the files whose sha256 are recorded in the result file (`script_sha256`, `common_sha256`). `sudan_common.py` is redacted here, so its public sha256 differs from the recorded one (`REDACTIONS.tsv`). |
+| `results/results_src/sudan/sudan_confirm.json` | The result file, unchanged (aggregates per subsite, rule and epsilon, the report-only two-stage patient sampling and patient-level intraclass correlations, the prediction check and the construction gates). |
+
+No image, per-cell score, per-image table, image index (`index.csv`), logit file or ledger is included. The scoring needs the per-cell scores of the Sudan images, which are not redistributed, so it cannot be re-run from the repository alone.
+
 ## Reproducing tables and figures
 1. Every number in manuscript versions up to 6.31 and their Supporting Information is filled from a key of `results_master.json` (version 6.32: `results_master_r3.json.gz`) by `code/build/fill_numbers_v3.py`, which substitutes `[[key :: format]]` placeholders. The manuscript sources themselves are released on acceptance.
 2. The simulation study (Section 4) is reproduced by `code/results_src/e10/e10_synth.py`, `code/results_src/e12/e12_stress.py`, `code/results_src/simw3/simw3_baselines.py` and `code/results_src/simw3/sim50_extend.py` (50 synthetic sites per cell). These scripts use synthetic data only and need no external data set.
 3. The development-site and confirmation analyses read per-cell classifier scores of public image data sets. Those score files are **not** included (see Data and licences). The scripts document the expected inputs and pin them by sha256.
-4. Scripts pin the files they read by sha256. In this repository, local paths and host names were replaced by placeholders (`<P5_ROOT>`, `<VM_HOME>`, `<DATA>`, `<LOCAL_PATH>`, `<LOCAL_TMP>`, `<VM_HOST>`, `<USER>`). The 44 affected files, the master result file included, are listed in `REDACTIONS.tsv` with their original and public sha256. A pin in one script can therefore refer to the original, unredacted copy of another file.
+4. Scripts pin the files they read by sha256. In this repository, local paths and host names were replaced by placeholders (`<P5_ROOT>`, `<VM_HOME>`, `<DATA>`, `<LOCAL_PATH>`, `<LOCAL_TMP>`, `<VM_HOST>`, `<USER>`). The 51 affected files, the master result file included, are listed in `REDACTIONS.tsv` with their original and public sha256. A pin in one script can therefore refer to the original, unredacted copy of another file.
 
 ## Figures
 Each script reads the master through `public_inputs.load_master`, which accepts `results/results_master.json.gz` (the public, redacted copy) and checks its sha256. Run from `code/figures/` with Python 3, NumPy, SciPy and Matplotlib, for example `python3 make_fig_simheat_v66.py --master ../../results/results_master.json.gz --eps 0.1 --out <new directory>`. Each script writes the PDF, a PNG and a `_numbers.json` file that lists every number shown with its master key.
