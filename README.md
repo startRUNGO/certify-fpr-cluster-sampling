@@ -65,6 +65,9 @@ Each script reads the master through `public_inputs.load_master`, which accepts 
 
 A script whose input is not in this repository stops with exit code 3 and a message naming the file. The rendered PDFs are not byte-identical to the submitted ones, because Matplotlib writes the creation date into each PDF; the `_numbers.json` files can be compared instead.
 
+## Extended Results
+`docs/extended_results.pdf` holds the Extended Results of the manuscript (Sections E1 to E15): full proofs, every result table of the simulation, the development and the confirmation sites, and all further analyses. The short Supporting Information submitted with the article points to these sections.
+
 ## Data and licences
 - No image and no per-cell or per-image derived value is redistributed. The image data sets are available from their original providers (BBBC041, NIH malaria cell images, MP-IDB, the Lacuna Fund Uganda thin-film archive, PlasmoCount, IML Malaria, M5), cited in the manuscript.
 - IML Malaria has no licence file and was used for internal evaluation only. Only aggregate results are reported.
