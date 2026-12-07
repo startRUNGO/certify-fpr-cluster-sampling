@@ -1,16 +1,16 @@
-# Certifying the false-positive rate of a frozen classifier at a new site from a few annotated fields
+# Certifying the false-positive rate of a frozen malaria microscopy classifier at a new laboratory
 
-Code, sealed preregistration documents and result files for the manuscript *"Certifying the false-positive rate of a frozen classifier at a new site from a few annotated fields: limits and rules under cluster sampling"* (submitted).
+Code, sealed preregistration documents and result files for the manuscript *"Certifying the False-Positive Rate of a Frozen Malaria Microscopy Classifier at a New Laboratory: Nonidentifiability Without Labels and Field-Level Certification Rules"* (submitted).
 
 ## Layout
 | Folder | Content |
 |---|---|
 | `results/results_master.json.gz` | Master result file (gzip, deterministic). Every number in manuscript versions up to 6.31 and their Supporting Information is a key of this file (`values`), with its source file in `sources`. The public copy is redacted with the placeholders listed below: `MANIFEST.tsv` gives the sha256 of the original uncompressed file (column `original_sha256`), and `REDACTIONS.tsv` gives the original and the public sha256 of the uncompressed file. |
-| `results/results_master_r3.json.gz` | Superset of `results/results_master.json.gz`: every key of that file is present with the same value (0 keys changed), plus the keys of the two preregistered robustness addenda (number of fields, small-sample corrections and tuning constants, and the site-calibrated generators with their calibration) and the keys derived from them. Every number in manuscript version 6.32 and its Supporting Information is a key of this file. It is redacted with the same placeholders, and `MANIFEST.tsv` and `REDACTIONS.tsv` give its original sha256. The addenda are `preregistration/PREREG_P5A_S2_ADDENDUM_20261128.md` and `preregistration/PREREG_P5A_S3_ADDENDUM_20261128.md`, and the key builders are `code/build/add_s2_keys_r2.py`, `add_s3_keys_r3.py`, `add_s3_derived_r3a.py` and `add_s3calib_keys_r3b.py`. The site-calibrated simulation of the second addendum needs the development-site calibration file, whose sha256 is in this master (`s3sim/calib|npz`), so it cannot be re-run from the repository alone. |
+| `results/results_master_r3.json.gz` | Superset of `results/results_master.json.gz`: every key of that file is present with the same value (0 keys changed), plus the keys of the two preregistered robustness addenda (number of fields, small-sample corrections and tuning constants, and the site-calibrated generators with their calibration) and the keys derived from them. Every number in manuscript version 6.32, in the submitted version (December 2026) and in their Supporting Information is a key of this file, except the Sudan confirmation and the Korn and Graubard and field-level PPI baselines, whose result files are in `results/results_src/sudan/` and `results/results_src/kgppi/`. It is redacted with the same placeholders, and `MANIFEST.tsv` and `REDACTIONS.tsv` give its original sha256. The addenda are `preregistration/PREREG_P5A_S2_ADDENDUM_20261128.md` and `preregistration/PREREG_P5A_S3_ADDENDUM_20261128.md`, and the key builders are `code/build/add_s2_keys_r2.py`, `add_s3_keys_r3.py`, `add_s3_derived_r3a.py` and `add_s3calib_keys_r3b.py`. The site-calibrated simulation of the second addendum needs the development-site calibration file, whose sha256 is in this master (`s3sim/calib|npz`), so it cannot be re-run from the repository alone. |
 | `results/results_src/` | The per-analysis result files that the master is built from (aggregates per site, cell and rule). |
 | `code/results_src/` | Analysis and simulation scripts, in the folder of the result they produce, plus their shared libraries (`e_batch`, `m3`, `c5b`, `e10`, `e12`, `simw3`, `sim50`, `sizefpr`). |
 | `code/build/` | Number filling (`fill_numbers_v3.py`, which the build uses, and the earlier `fill_numbers_v2.py`), the four build checks, the key builders (`add_*_keys.py`), the derivation scripts (`d_*.py`) and the table and figure renderers. The manuscript assembly and its text-edit modules carry manuscript prose and are released after acceptance (`EXCLUDED.tsv`). |
-| `code/figures/` | Scripts for the nine main-text figures, the style module `p5a_style_ieee.py` and the input loader `public_inputs.py` (see Figures). |
+| `code/figures/` | Scripts for the data figures of the main text (Figures 2 to 10, Figure 1 is a schematic), the style module `p5a_style_ieee.py` and the input loader `public_inputs.py` (see Figures). |
 | `preregistration/` | Sealed specification documents of every evaluation, each fixed before the numbers it governs, with their `.sha256` files where they exist. Most are written in Chinese. The status headers of the two 2026-11-28 addenda predate review. Both were sealed and run on 2026-11-28, and their run records are appended. |
 
 ## Sudan confirmation (added December 2026)
@@ -53,15 +53,15 @@ Each script reads the master through `public_inputs.load_master`, which accepts 
 
 | Figure | Script | Inputs | From this repository alone |
 |---|---|---|---|
-| 1 | `make_fig_simblocks_v67r3.py` | master | yes |
-| 2 | `make_fig_simheat_v66.py` (`--eps 0.1`) | master | yes |
-| 3 | `make_fig_simbox_v66.py` (`--eps 0.1`) | master | yes |
-| 4 | `make_fig_drift_v42.py` (`--s6a ../../results/results_src/s6/s6a_survey.json`) | master and the per-checkpoint AUROC and FPR rows of panels a and b | yes |
-| 5 | `make_fig_mechanism_v39.py` | master, `results_src/figmech_v39/figmech_v39_numbers.json` and `figmech_v39_arrays.npz` (per-cell scores of the drawn fields) | no: the per-cell scores are not redistributed (`EXCLUDED.tsv`) |
+| 2 | `make_fig_simblocks_v67r3.py` | master | yes |
+| 3 | `make_fig_simheat_v66.py` (`--eps 0.1`) | master | yes |
+| 4 | `make_fig_simbox_v66.py` (`--eps 0.1`) | master | yes |
+| 5 | `make_fig_drift_v42.py` (`--s6a ../../results/results_src/s6/s6a_survey.json`) | master and the per-checkpoint AUROC and FPR rows of panels a and b | yes |
 | 6 | `make_fig_funnel_v65.py` | master | yes |
 | 7 | `make_fig_devforest_v65.py` | master | yes |
 | 8 | `make_fig_dev_v39.py` | master | yes |
-| 9 | `make_fig_confforest_v65.py` (`--de ../../results/results_src/deconfirm/d_e_confirm_intervals.json`) | master and the D-e interval file | yes; per-draw values were not stored for PlasmoCount or for the sensitivity difference on M5, so those points have no interval |
+| 9 | `make_fig_mechanism_v39.py` (`--data <per-cell arrays>`) | master, `results_src/figmech_v39/figmech_v39_numbers.json` and `figmech_v39_arrays.npz` (per-cell scores of the drawn fields) | no: the per-cell scores are not redistributed (`EXCLUDED.tsv`) |
+| 10 | `make_fig_confforest_r7b.py` (`--de ../../results/results_src/deconfirm/d_e_confirm_intervals.json --sudan ../../results/results_src/sudan/sudan_confirm.json`) | master, the D-e interval file and the Sudan result file | yes; per-draw values were not stored for PlasmoCount or for the sensitivity difference on M5, so those points have no interval. `make_fig_confforest_v65.py` draws the earlier version without the Sudan rows |
 
 A script whose input is not in this repository stops with exit code 3 and a message naming the file. The rendered PDFs are not byte-identical to the submitted ones, because Matplotlib writes the creation date into each PDF; the `_numbers.json` files can be compared instead.
 
